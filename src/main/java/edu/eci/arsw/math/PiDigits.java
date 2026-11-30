@@ -8,7 +8,7 @@ package edu.eci.arsw.math;
 ///  </summary>
 public class PiDigits {
 
-    private static int DigitsPerSum = 8;
+    static int DigitsPerSum = 8;
     private static double Epsilon = 1e-17;
 
     
@@ -16,9 +16,13 @@ public class PiDigits {
      * Returns a range of hexadecimal digits of pi.
      * @param start The starting location of the range.
      * @param count The number of digits to return
+     * @param nhilo the number of threads
      * @return An array containing the hexadecimal digits.
      */
+
+
     public static byte[] getDigits(int start, int count) {
+
         if (start < 0) {
             throw new RuntimeException("Invalid Interval");
         }
@@ -45,6 +49,15 @@ public class PiDigits {
         }
 
         return digits;
+    }
+
+    public static byte[] getDigits(int start, int count,long nhilo) {
+        byte[] prueba = new byte[0];
+        for(int i = 0; i<count; i++){
+            Hilo h = new Hilo(nhilo);
+            prueba = h.count(start,count);
+        }
+        return prueba;
     }
 
     /// <summary>
